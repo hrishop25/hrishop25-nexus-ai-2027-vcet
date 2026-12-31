@@ -111,7 +111,7 @@ export const HeroCarousel: React.FC = () => {
               {slide.tagline}
             </p>
 
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#f1f5f9] leading-none">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#fbbf24] leading-none">
               {slide.headline}
             </h2>
 

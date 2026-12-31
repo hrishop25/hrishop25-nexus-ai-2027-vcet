@@ -84,16 +84,16 @@ const PortraitCard: React.FC<{ member: CommitteeMember }> = ({ member }) => {
       </div>
 
       {/* Details */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2 bg-[#0b2545]">
         <div>
-          <h3 className="text-base font-extrabold text-[#0f233c] leading-snug">
+          <h3 className="text-base font-extrabold text-[#fbbf24] leading-snug">
             {member.name}
           </h3>
-          <p className="text-xs font-bold text-[#1e3a5f] mt-0.5">
+          <p className="text-xs font-bold text-[#fde68a] mt-0.5">
             {member.designation}
           </p>
         </div>
-        <p className="text-xs text-[#334155] leading-relaxed pt-1 border-t border-slate-200">
+        <p className="text-xs text-slate-200 leading-relaxed pt-1.5 border-t border-white/15">
           {member.bio}
         </p>
       </div>
@@ -111,15 +111,15 @@ export const CommitteeSection: React.FC = () => {
   return (
     <section id="committee" className="py-16 bg-[#e5ebf3] border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e3a5f]">
-            <Users className="w-4 h-4 text-[#d49b12]" />
+        <div className="rounded-xl bg-[#0b2545] border border-[#1e3a5f] p-5 sm:p-6 shadow-card space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#fde68a]">
+            <Users className="w-4 h-4 text-[#fbbf24]" />
             Committee &amp; Leadership
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f233c] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#fbbf24] tracking-tight">
             Patrons &amp; Conference Chairs
           </h2>
-          <p className="text-sm text-[#334155]">
+          <p className="text-sm text-[#fef3c7]">
             Guided by the Vidyavardhini Trust leadership and VCET institutional
             administration.
           </p>
@@ -138,10 +138,10 @@ export const CommitteeSection: React.FC = () => {
         {/* Patrons Grid */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#1e3a5f]">
+            <h3 className="px-3.5 py-1.5 rounded-md bg-[#0b2545] text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#fbbf24]">
               Patrons — Vidyavardhini Trust
             </h3>
-            <div className="h-px flex-1 bg-slate-200" />
+            <div className="h-px flex-1 bg-slate-300" />
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
             {patrons.map((member) => (

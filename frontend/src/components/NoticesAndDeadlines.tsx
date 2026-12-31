@@ -89,29 +89,33 @@ export const NoticesAndDeadlines: React.FC = () => {
                   key={item.id}
                   className={`vcet-transition p-4 rounded-lg border ${
                     item.highlight
-                      ? 'bg-[#f5efe0] border-[#d49b12]'
-                      : 'bg-[#eef2f6] border-slate-300 hover:border-slate-400'
+                      ? 'bg-[#f5efe0] border-[#d49b12] shadow-sm'
+                      : 'bg-[#f7f4eb]/70 border-[#e2d4b0] hover:border-[#d49b12]/60'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2
                         className={`w-4 h-4 mt-0.5 shrink-0 ${
-                          item.highlight ? 'text-[#d49b12]' : 'text-[#0b2545]'
+                          item.highlight ? 'text-[#d49b12]' : 'text-[#1e3a5f]/70'
                         }`}
                       />
                       <div>
-                        <div className="text-sm font-bold text-[#0f233c]">
+                        <div
+                          className={`text-sm font-bold ${
+                            item.highlight ? 'text-[#0b2545]' : 'text-[#1e3a5f]'
+                          }`}
+                        >
                           {item.milestone}
                         </div>
-                        <p className="text-xs text-[#334155] mt-0.5">{item.note}</p>
+                        <p className="text-xs text-[#334155]/90 mt-0.5">{item.note}</p>
                       </div>
                     </div>
                     <span
                       className={`px-2.5 py-1 rounded text-xs font-extrabold whitespace-nowrap ${
                         item.highlight
-                          ? 'bg-[#0b2545] text-[#e5a916]'
-                          : 'bg-[#f7f9fc] border border-slate-300 text-[#0b2545]'
+                          ? 'bg-[#0b2545] text-[#fbbf24] shadow-sm'
+                          : 'bg-[#1e3a5f]/85 text-[#fde68a]'
                       }`}
                     >
                       {item.date}

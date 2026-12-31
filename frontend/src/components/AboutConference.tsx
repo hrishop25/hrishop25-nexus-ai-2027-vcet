@@ -9,17 +9,19 @@ export const AboutConference: React.FC = () => {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Editorial Overview */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e3a5f]">
-              <span className="w-6 h-0.5 bg-[#d49b12]" />
-              About the Conference
-            </div>
+            <div className="rounded-xl bg-[#0b2545] border border-[#1e3a5f] p-5 sm:p-6 shadow-card space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#fde68a]">
+                <span className="w-6 h-0.5 bg-[#fbbf24]" />
+                About the Conference
+              </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f233c] tracking-tight leading-snug">
-              {CONFERENCE_META.shortName}:{' '}
-              <span className="text-[#1e3a5f] font-bold">
-                {CONFERENCE_META.fullTitle}
-              </span>
-            </h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#fbbf24] tracking-tight leading-snug">
+                {CONFERENCE_META.shortName}:{' '}
+                <span className="text-[#fef3c7] font-bold">
+                  {CONFERENCE_META.fullTitle}
+                </span>
+              </h2>
+            </div>
 
             <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
               Hosted by{' '}
@@ -36,24 +38,24 @@ export const AboutConference: React.FC = () => {
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4 pt-2">
-              <div className="vcet-card p-4 rounded-lg space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0f233c]">
-                  <Globe2 className="w-4 h-4 text-[#d49b12]" />
+              <div className="vcet-transition rounded-lg bg-[#0b2545] border border-[#1e3a5f] p-4 space-y-1.5 shadow-card hover:-translate-y-0.5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#fbbf24]">
+                  <Globe2 className="w-4 h-4 text-[#fbbf24]" />
                   Hybrid Participation
                 </div>
-                <p className="text-xs text-[#334155] leading-relaxed">
+                <p className="text-xs text-[#fef3c7] leading-relaxed">
                   Conducted in <strong>{CONFERENCE_META.mode}</strong> on{' '}
                   <strong>{CONFERENCE_META.date}</strong>, enabling both on-campus
                   presentations and global virtual attendance.
                 </p>
               </div>
 
-              <div className="vcet-card p-4 rounded-lg space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0f233c]">
-                  <Cpu className="w-4 h-4 text-[#d49b12]" />
+              <div className="vcet-transition rounded-lg bg-[#0b2545] border border-[#1e3a5f] p-4 space-y-1.5 shadow-card hover:-translate-y-0.5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#fbbf24]">
+                  <Cpu className="w-4 h-4 text-[#fbbf24]" />
                   VIDYASTRA 2027 Flagship
                 </div>
-                <p className="text-xs text-[#334155] leading-relaxed">
+                <p className="text-xs text-[#fef3c7] leading-relaxed">
                   Integrated with <strong>{CONFERENCE_META.organisedUnder}</strong>{' '}
                   fostering technical innovation across nine dedicated research tracks.
                 </p>
