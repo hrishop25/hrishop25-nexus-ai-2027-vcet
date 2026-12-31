@@ -107,23 +107,23 @@ export const RegistrationAndFees: React.FC = () => {
         {/* Paper & Registration Query Desk (Complementary Steel-Blue / Slate Theme, Non-Yellow) */}
         <div
           id="query-desk"
-          className="bg-[#e8eff7] rounded-xl border border-[#a8bdd4] shadow-card p-6 sm:p-8"
+          className="bg-gradient-to-br from-[#132f53] via-[#183a66] to-[#112947] rounded-xl border border-[#2e578a] shadow-institutional p-6 sm:p-8 text-[#f1f5f9]"
         >
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-3">
-              <span className="inline-block px-2.5 py-1 rounded bg-[#1e3a5f] text-[#f1f5f9] text-xs font-bold uppercase tracking-wider">
+              <span className="inline-block px-2.5 py-1 rounded bg-[#234b7a] border border-[#3d6ea8] text-[#e2e8f0] text-xs font-bold uppercase tracking-wider">
                 Conference Helpdesk
               </span>
-              <h3 className="text-xl font-extrabold text-[#1e3a5f]">
+              <h3 className="text-xl font-extrabold text-[#f1f5f9]">
                 Paper Submission &amp; Registration Query
               </h3>
-              <p className="text-sm text-[#334155] leading-relaxed">
+              <p className="text-sm text-slate-200 leading-relaxed">
                 Have a question about manuscript formatting, track alignment, hybrid
                 presentation logistics, or registration? Submit your query directly to the
                 NEXUS-AI 2027 organizing desk.
               </p>
               {submitted && (
-                <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center gap-2 font-medium">
+                <div className="p-3.5 rounded-lg bg-emerald-950/70 border border-emerald-400/50 text-emerald-200 text-xs sm:text-sm flex items-center gap-2 font-medium">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   Query recorded! Our organizing committee will respond shortly.
                 </div>
@@ -132,7 +132,7 @@ export const RegistrationAndFees: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#1e3a5f] mb-1">
+                <label className="block text-xs font-bold text-[#bfdbfe] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -141,12 +141,12 @@ export const RegistrationAndFees: React.FC = () => {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Dr. / Prof. / Student Name"
-                  className="w-full px-3 py-2 rounded-md border border-[#cbd5e1] bg-[#eef2f6]/60 text-sm text-[#0f233c] focus:outline-none focus:border-[#1e3a5f]"
+                  className="vcet-transition w-full px-3 py-2 rounded-md border border-[#335b8c] bg-[#0b203a]/90 text-sm text-[#f1f5f9] placeholder:text-slate-400 focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1e3a5f] mb-1">
+                <label className="block text-xs font-bold text-[#bfdbfe] mb-1">
                   Email Address *
                 </label>
                 <input
@@ -155,12 +155,12 @@ export const RegistrationAndFees: React.FC = () => {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@institution.edu"
-                  className="w-full px-3 py-2 rounded-md border border-[#cbd5e1] bg-[#eef2f6]/60 text-sm text-[#0f233c] focus:outline-none focus:border-[#1e3a5f]"
+                  className="vcet-transition w-full px-3 py-2 rounded-md border border-[#335b8c] bg-[#0b203a]/90 text-sm text-[#f1f5f9] placeholder:text-slate-400 focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1e3a5f] mb-1">
+                <label className="block text-xs font-bold text-[#bfdbfe] mb-1">
                   Institution / Organization *
                 </label>
                 <input
@@ -169,12 +169,12 @@ export const RegistrationAndFees: React.FC = () => {
                   value={form.affiliation}
                   onChange={(e) => setForm({ ...form, affiliation: e.target.value })}
                   placeholder="VCET / University / Company"
-                  className="w-full px-3 py-2 rounded-md border border-[#cbd5e1] bg-[#eef2f6]/60 text-sm text-[#0f233c] focus:outline-none focus:border-[#1e3a5f]"
+                  className="vcet-transition w-full px-3 py-2 rounded-md border border-[#335b8c] bg-[#0b203a]/90 text-sm text-[#f1f5f9] placeholder:text-slate-400 focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1e3a5f] mb-1">
+                <label className="block text-xs font-bold text-[#bfdbfe] mb-1">
                   Query Category
                 </label>
                 <select
@@ -185,7 +185,7 @@ export const RegistrationAndFees: React.FC = () => {
                       category: e.target.value as typeof form.category,
                     })
                   }
-                  className="w-full px-3 py-2 rounded-md border border-[#cbd5e1] text-sm text-[#0f233c] bg-[#eef2f6]/60 focus:outline-none focus:border-[#1e3a5f]"
+                  className="vcet-transition w-full px-3 py-2 rounded-md border border-[#335b8c] text-sm text-[#f1f5f9] bg-[#0b203a]/90 focus:outline-none focus:border-[#60a5fa]"
                 >
                   <option value="Paper Submission">Paper Submission</option>
                   <option value="Registration">Registration</option>
@@ -195,13 +195,13 @@ export const RegistrationAndFees: React.FC = () => {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold text-[#1e3a5f] mb-1">
+                <label className="block text-xs font-bold text-[#bfdbfe] mb-1">
                   Relevant Track
                 </label>
                 <select
                   value={form.track}
                   onChange={(e) => setForm({ ...form, track: e.target.value })}
-                  className="w-full px-3 py-2 rounded-md border border-[#cbd5e1] text-sm text-[#0f233c] bg-[#eef2f6]/60 focus:outline-none focus:border-[#1e3a5f]"
+                  className="vcet-transition w-full px-3 py-2 rounded-md border border-[#335b8c] text-sm text-[#f1f5f9] bg-[#0b203a]/90 focus:outline-none focus:border-[#60a5fa]"
                 >
                   {CONFERENCE_TRACKS.map((t) => (
                     <option key={t.id} value={t.department}>
@@ -212,7 +212,7 @@ export const RegistrationAndFees: React.FC = () => {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold text-[#1e3a5f] mb-1">
+                <label className="block text-xs font-bold text-[#bfdbfe] mb-1">
                   Message / Query *
                 </label>
                 <textarea
@@ -221,14 +221,14 @@ export const RegistrationAndFees: React.FC = () => {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Write your question regarding NEXUS-AI 2027..."
-                  className="w-full px-3 py-2 rounded-md border border-[#cbd5e1] bg-[#eef2f6]/60 text-sm text-[#0f233c] focus:outline-none focus:border-[#1e3a5f]"
+                  className="vcet-transition w-full px-3 py-2 rounded-md border border-[#335b8c] bg-[#0b203a]/90 text-sm text-[#f1f5f9] placeholder:text-slate-400 focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
 
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="vcet-transition inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#1e3a5f] hover:bg-[#0b2545] text-[#f1f5f9] font-bold text-sm"
+                  className="vcet-transition inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#2b5c94] hover:bg-[#366fb0] border border-[#60a5fa]/50 text-white font-bold text-sm shadow-sm"
                 >
                   <Send className="w-4 h-4" />
                   Submit Query
