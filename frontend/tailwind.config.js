@@ -22,8 +22,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Inter"', '"Segoe UI"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['"Poppins"', '"Inter"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         devanagari: ['"Noto Sans Devanagari"', 'sans-serif'],
       },
       boxShadow: {
