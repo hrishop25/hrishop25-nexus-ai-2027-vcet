@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 src={CONFERENCE_META.institution.crestPath}
                 alt="Vidyavardhini VCET Crest"
                 onError={() => setCrestError(true)}
-                className="w-14 h-14 sm:w-20 sm:h-20 object-contain drop-shadow-sm"
+                className="w-16 h-16 sm:w-24 sm:h-24 object-contain mix-blend-multiply"
               />
             ) : (
               <div className="w-16 h-16 rounded-full bg-white border-2 border-[#0b2545] flex items-center justify-center text-[#0b2545] font-extrabold text-sm">

@@ -69,7 +69,7 @@ export const CONFERENCE_META = {
     affiliation:
       '(Autonomous Institute Affiliated to University of Mumbai, Approved by AICTE & DTE)',
     accreditation: 'NBA & NAAC Accredited',
-    crestPath: '/assets/vcet-crest.svg',
+    crestPath: '/assets/vcet-crest.png',
     nexusMarkPath: '/assets/nexus-mark.svg',
     vidyastraMarkPath: '/assets/vidyastra-mark.svg',
   },

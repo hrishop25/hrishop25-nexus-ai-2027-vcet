@@ -4,6 +4,7 @@
 
 @layer base {
   html {
+    font-size: 17px;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     color: #1e293b;
   }
