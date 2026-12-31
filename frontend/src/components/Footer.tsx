@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-12 gap-8">
         {/* Institutional Block */}
         <div className="md:col-span-5 space-y-3">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#e5a916]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#f1f5f9] border-l-2 border-[#e5a916] pl-2.5">
             {CONFERENCE_META.shortName} • VIDYASTRA 2027
           </div>
           <h3 className="text-lg font-extrabold text-white leading-snug">
@@ -77,9 +77,9 @@ export const Footer: React.FC = () => {
           <div className="pt-2">
             <Link
               to="/admin"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#0b2545] border border-white/15 hover:border-[#e5a916] text-xs font-bold text-[#e5a916] transition-colors"
+              className="vcet-transition inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#0b2545] border border-white/20 hover:border-[#e5a916] text-xs font-bold text-[#f1f5f9]"
             >
-              <ShieldCheck className="w-4 h-4" />
+              <ShieldCheck className="w-4 h-4 text-[#e5a916]" />
               Committee Admin Portal
             </Link>
           </div>

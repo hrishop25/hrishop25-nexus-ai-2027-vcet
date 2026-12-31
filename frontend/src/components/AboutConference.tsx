@@ -69,7 +69,7 @@ export const AboutConference: React.FC = () => {
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#e5a916]">
+                  <span className="inline-block px-2 py-0.5 rounded bg-[#e5a916] text-[#0b2545] text-[10px] font-extrabold uppercase tracking-wider mb-1">
                     Publication Details
                   </span>
                   <h3 className="text-base font-bold text-[#f1f5f9]">

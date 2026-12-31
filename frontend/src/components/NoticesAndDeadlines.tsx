@@ -19,7 +19,7 @@ export const NoticesAndDeadlines: React.FC = () => {
                   Notices &amp; Conference Updates
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#e5a916]">
+              <span className="px-2 py-0.5 rounded bg-[#e5a916] text-[#0b2545] text-[10px] font-extrabold uppercase tracking-wider">
                 Official Bulletin
               </span>
             </div>

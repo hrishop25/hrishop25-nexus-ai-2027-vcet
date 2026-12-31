@@ -66,7 +66,11 @@ export const RegistrationAndFees: React.FC = () => {
                   }`}
                 >
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#e5a916]">
+                    <div
+                      className={`text-xs font-bold uppercase tracking-wider border-l-2 border-[#e5a916] pl-2 ${
+                        featured ? 'text-slate-200' : 'text-[#1e3a5f]'
+                      }`}
+                    >
                       Delegate Category
                     </div>
                     <h3

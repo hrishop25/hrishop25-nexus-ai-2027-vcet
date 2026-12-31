@@ -133,11 +133,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               alt="VIDYASTRA 2027"
               className="w-11 h-11 object-contain"
             />
-            <div className="text-left leading-tight">
+            <div className="text-left leading-tight border-l-2 border-[#e5a916] pl-2.5">
               <div className="text-sm font-extrabold text-[#0b2545] tracking-tight">
                 VIDYASTRA
               </div>
-              <div className="text-[11px] font-bold text-[#cf950b] uppercase tracking-wider">
+              <div className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
                 TechFest 2027
               </div>
             </div>
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           <div className="hidden md:flex flex-1 items-center justify-center gap-1 lg:gap-2 h-full">
             <Link
               to="/"
-              className="px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#e5a916] hover:text-white transition-colors"
+              className="vcet-transition px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#f1f5f9] hover:text-[#e5a916] border-b-2 border-transparent hover:border-[#e5a916]"
             >
               Home
             </Link>
@@ -178,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   <a
                     key={group.id}
                     href={group.href}
-                    className="px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#e5a916] hover:text-white transition-colors whitespace-nowrap"
+                    className="vcet-transition px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#f1f5f9] hover:text-[#e5a916] border-b-2 border-transparent hover:border-[#e5a916] whitespace-nowrap"
                   >
                     {group.label}
                   </a>
@@ -195,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                     aria-expanded={isOpen}
                     onFocus={() => setOpenMenu(group.id)}
                     onClick={() => setOpenMenu(isOpen ? null : group.id)}
-                    className="px-2.5 h-full inline-flex items-center gap-1 text-xs lg:text-sm font-semibold text-[#e5a916] hover:text-white transition-colors whitespace-nowrap"
+                    className="vcet-transition px-2.5 h-full inline-flex items-center gap-1 text-xs lg:text-sm font-semibold text-[#f1f5f9] hover:text-[#e5a916] border-b-2 border-transparent hover:border-[#e5a916] whitespace-nowrap"
                   >
                     {group.label}
                     <ChevronDown className="w-3.5 h-3.5" />

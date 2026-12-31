@@ -113,7 +113,7 @@ export const AdminPortal: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full py-2.5 px-4 rounded-md bg-[#0b2545] hover:bg-[#0d2b4d] text-[#e5a916] font-bold text-sm transition-colors"
+              className="vcet-transition w-full py-2.5 px-4 rounded-md bg-[#e5a916] hover:bg-[#d49b12] text-[#0b2545] font-bold text-sm"
             >
               Sign In to Admin Console
             </button>
@@ -348,7 +348,7 @@ export const AdminPortal: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#cf950b]">
+                      <span className="inline-block px-2 py-0.5 rounded bg-[#0b2545] text-[#e5a916] text-[10px] font-extrabold uppercase tracking-wider mb-1">
                         {member.roleBadge}
                       </span>
                       <h4 className="text-base font-extrabold text-[#0b2545]">

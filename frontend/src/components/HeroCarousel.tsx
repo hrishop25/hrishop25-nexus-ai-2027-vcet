@@ -102,8 +102,8 @@ export const HeroCarousel: React.FC = () => {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Hero Column */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#e5a916]">
-              <Star className="w-3.5 h-3.5 fill-[#e5a916]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f1f5f9] border-l-2 border-[#e5a916] pl-2.5">
+              <Star className="w-3.5 h-3.5 text-[#e5a916] fill-[#e5a916]" />
               <span>{slide.eyebrow}</span>
             </div>
 
@@ -111,7 +111,7 @@ export const HeroCarousel: React.FC = () => {
               {slide.tagline}
             </p>
 
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-none">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#f1f5f9] leading-none">
               {slide.headline}
             </h2>
 
@@ -167,7 +167,7 @@ export const HeroCarousel: React.FC = () => {
                   <div className="w-12 h-12 rounded-full bg-white/10 border border-[#e5a916]/50 flex items-center justify-center mb-3">
                     <ImageIcon className="w-6 h-6 text-[#e5a916]" />
                   </div>
-                  <div className="text-xs font-extrabold uppercase tracking-widest text-[#e5a916]">
+                  <div className="text-xs font-bold uppercase tracking-widest text-[#f1f5f9] border-b-2 border-[#e5a916] pb-1">
                     VCET Campus &amp; Conference Media Slot
                   </div>
                   <p className="text-sm sm:text-base font-bold text-white mt-1.5 max-w-md">
