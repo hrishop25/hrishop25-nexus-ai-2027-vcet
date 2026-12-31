@@ -89,10 +89,10 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ open, onClose }) =
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"
+        className="vcet-dropdown-enter w-full max-w-3xl bg-[#f7f9fc] rounded-xl shadow-2xl border border-slate-300 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 bg-[#f8fafc]">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-300 bg-[#e9eef5]">
           <Search className="w-5 h-5 text-[#0b2545]" />
           <input
             type="text"

@@ -25,21 +25,21 @@ const PARTNERS = [
 
 export const PartnerStrip: React.FC = () => {
   return (
-    <section className="py-10 bg-white border-b border-slate-200">
+    <section className="py-10 bg-[#dfe6f0] border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">
+        <p className="text-center text-xs font-bold uppercase tracking-widest text-[#1e3a5f] mb-6">
           Institutional Affiliations &amp; Conference Ecosystem
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {PARTNERS.map((partner) => (
             <div
               key={partner.name}
-              className="p-4 rounded-lg border border-slate-200 bg-[#f8fafc] text-center flex flex-col items-center justify-center"
+              className="vcet-card p-4 rounded-lg text-center flex flex-col items-center justify-center"
             >
-              <div className="text-sm font-extrabold text-[#0b2545]">
+              <div className="text-sm font-extrabold text-[#0f233c]">
                 {partner.name}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">{partner.role}</div>
+              <div className="text-[11px] text-[#334155] mt-0.5">{partner.role}</div>
             </div>
           ))}
         </div>

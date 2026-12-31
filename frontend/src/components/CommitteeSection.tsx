@@ -21,7 +21,7 @@ const PortraitCard: React.FC<{ member: CommitteeMember }> = ({ member }) => {
       : 'bg-[#1e3a5f] text-white';
 
   return (
-    <article className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-card hover:shadow-institutional transition-all flex flex-col">
+    <article className="vcet-card rounded-xl overflow-hidden flex flex-col">
       {/* Portrait Slot (aspect-[4/5], object-cover object-top) */}
       <div className="relative aspect-[4/5] w-full bg-gradient-to-b from-[#0d2b4d] to-[#081b33] overflow-hidden">
         {!imgFailed && member.photoPath ? (
@@ -86,14 +86,14 @@ const PortraitCard: React.FC<{ member: CommitteeMember }> = ({ member }) => {
       {/* Details */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2">
         <div>
-          <h3 className="text-base font-extrabold text-[#0b2545] leading-snug">
+          <h3 className="text-base font-extrabold text-[#0f233c] leading-snug">
             {member.name}
           </h3>
           <p className="text-xs font-bold text-[#1e3a5f] mt-0.5">
             {member.designation}
           </p>
         </div>
-        <p className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">
+        <p className="text-xs text-[#334155] leading-relaxed pt-1 border-t border-slate-200">
           {member.bio}
         </p>
       </div>
@@ -109,17 +109,17 @@ export const CommitteeSection: React.FC = () => {
   const generalChair = committee.filter((m) => m.roleBadge === 'General Chair');
 
   return (
-    <section id="committee" className="py-16 bg-white border-b border-slate-200">
+    <section id="committee" className="py-16 bg-[#e5ebf3] border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e3a5f]">
-            <Users className="w-4 h-4 text-[#e5a916]" />
+            <Users className="w-4 h-4 text-[#d49b12]" />
             Committee &amp; Leadership
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2545] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f233c] tracking-tight">
             Patrons &amp; Conference Chairs
           </h2>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[#334155]">
             Guided by the Vidyavardhini Trust leadership and VCET institutional
             administration.
           </p>

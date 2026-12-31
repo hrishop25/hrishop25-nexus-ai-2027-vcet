@@ -7,12 +7,12 @@ export const NoticesAndDeadlines: React.FC = () => {
   const { announcements } = usePortal();
 
   return (
-    <section id="notices" className="py-14 bg-[#f8fafc] border-b border-slate-200">
+    <section id="notices" className="py-14 bg-[#eef2f6] border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-8">
           {/* Left Column: Notices & Circulars */}
-          <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden flex flex-col">
-            <div className="bg-[#0b2545] text-white px-5 py-3.5 flex items-center justify-between">
+          <div className="lg:col-span-7 bg-[#f7f9fc] rounded-xl border border-slate-300 shadow-card overflow-hidden flex flex-col">
+            <div className="bg-[#0b2545] text-[#f1f5f9] px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Bell className="w-4 h-4 text-[#e5a916]" />
                 <h3 className="font-bold text-sm sm:text-base tracking-tight">
@@ -24,11 +24,11 @@ export const NoticesAndDeadlines: React.FC = () => {
               </span>
             </div>
 
-            <div className="divide-y divide-slate-100 flex-1">
+            <div className="divide-y divide-slate-200/80 flex-1">
               {announcements.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 sm:p-5 hover:bg-[#f8fafc] transition-colors flex items-start justify-between gap-4"
+                  className="vcet-transition p-4 sm:p-5 hover:bg-[#eaf0f7] flex items-start justify-between gap-4"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -41,14 +41,14 @@ export const NoticesAndDeadlines: React.FC = () => {
                       >
                         {item.tag}
                       </span>
-                      <span className="text-xs font-medium text-slate-500">
+                      <span className="text-xs font-medium text-slate-600">
                         {item.date}
                       </span>
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-[#0b2545]">
+                    <h4 className="text-sm sm:text-base font-bold text-[#0f233c]">
                       {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
                       {item.summary}
                     </p>
                   </div>
@@ -56,7 +56,7 @@ export const NoticesAndDeadlines: React.FC = () => {
                     <a
                       href={item.link}
                       aria-label={`Read more about ${item.title}`}
-                      className="p-2 rounded-md border border-slate-200 text-[#0b2545] hover:bg-[#0b2545] hover:text-white transition-colors shrink-0"
+                      className="vcet-transition p-2 rounded-md border border-slate-300 bg-[#eef2f6] text-[#0b2545] hover:bg-[#0b2545] hover:text-white shrink-0"
                     >
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
@@ -69,9 +69,9 @@ export const NoticesAndDeadlines: React.FC = () => {
           {/* Right Column: Important Dates (Tentative) */}
           <div
             id="dates"
-            className="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden flex flex-col"
+            className="lg:col-span-5 bg-[#f7f9fc] rounded-xl border border-slate-300 shadow-card overflow-hidden flex flex-col"
           >
-            <div className="bg-[#1e3a5f] text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-[#1e3a5f] text-[#f1f5f9] px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <CalendarClock className="w-4 h-4 text-[#e5a916]" />
                 <h3 className="font-bold text-sm sm:text-base tracking-tight">
@@ -87,31 +87,31 @@ export const NoticesAndDeadlines: React.FC = () => {
               {IMPORTANT_DATES.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-lg border transition-colors ${
+                  className={`vcet-transition p-4 rounded-lg border ${
                     item.highlight
-                      ? 'bg-[#fef8e7] border-[#e5a916]'
-                      : 'bg-[#f8fafc] border-slate-200'
+                      ? 'bg-[#f5efe0] border-[#d49b12]'
+                      : 'bg-[#eef2f6] border-slate-300 hover:border-slate-400'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2
                         className={`w-4 h-4 mt-0.5 shrink-0 ${
-                          item.highlight ? 'text-[#cf950b]' : 'text-[#0b2545]'
+                          item.highlight ? 'text-[#d49b12]' : 'text-[#0b2545]'
                         }`}
                       />
                       <div>
-                        <div className="text-sm font-bold text-[#0b2545]">
+                        <div className="text-sm font-bold text-[#0f233c]">
                           {item.milestone}
                         </div>
-                        <p className="text-xs text-slate-600 mt-0.5">{item.note}</p>
+                        <p className="text-xs text-[#334155] mt-0.5">{item.note}</p>
                       </div>
                     </div>
                     <span
                       className={`px-2.5 py-1 rounded text-xs font-extrabold whitespace-nowrap ${
                         item.highlight
                           ? 'bg-[#0b2545] text-[#e5a916]'
-                          : 'bg-white border border-slate-200 text-[#0b2545]'
+                          : 'bg-[#f7f9fc] border border-slate-300 text-[#0b2545]'
                       }`}
                     >
                       {item.date}

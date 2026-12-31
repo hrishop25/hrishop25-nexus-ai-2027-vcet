@@ -204,19 +204,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   {isOpen && (
                     <div
                       onMouseLeave={() => setOpenMenu(null)}
-                      className="absolute left-0 top-full w-72 bg-white text-slate-800 rounded-b-lg shadow-xl border border-slate-200 border-t-2 border-t-[#e5a916] p-3 z-50"
+                      className="vcet-dropdown-enter absolute left-0 top-full w-72 bg-[#f7f9fc] text-[#0f233c] rounded-b-lg shadow-xl border border-slate-300 border-t-2 border-t-[#e5a916] p-3 z-50"
                     >
                       {group.items.map((item) => (
                         <a
                           key={item.label}
                           href={item.href}
                           onClick={() => setOpenMenu(null)}
-                          className="block p-2 rounded-md hover:bg-[#f8fafc] transition-colors"
+                          className="vcet-transition block p-2 rounded-md hover:bg-[#e9eef5]"
                         >
                           <div className="text-xs font-bold text-[#0b2545]">
                             {item.label}
                           </div>
-                          <div className="text-[11px] text-slate-500 mt-0.5">
+                          <div className="text-[11px] text-slate-600 mt-0.5">
                             {item.description}
                           </div>
                         </a>
@@ -290,10 +290,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           <button
             type="button"
             onClick={onOpenSearch}
-            className="w-full sm:w-56 px-3 py-1.5 rounded bg-white text-slate-500 hover:text-[#0b2545] text-xs flex items-center justify-between shadow-sm transition-colors shrink-0"
+            className="vcet-transition w-full sm:w-56 px-3 py-1.5 rounded bg-[#eef2f6] hover:bg-[#f7f9fc] text-slate-600 hover:text-[#0b2545] text-xs flex items-center justify-between shadow-sm border border-slate-300/60 shrink-0"
           >
             <span>Search</span>
-            <Search className="w-3.5 h-3.5 text-slate-400" />
+            <Search className="w-3.5 h-3.5 text-slate-500" />
           </button>
         </div>
       </div>

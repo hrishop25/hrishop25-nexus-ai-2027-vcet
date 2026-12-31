@@ -14,9 +14,9 @@ import { SearchOverlay } from './components/SearchOverlay';
 import { AdminPortal } from './components/AdminPortal';
 
 const HomePage: React.FC = () => (
-  <main>
+  <main className="bg-[#eef2f6]">
     <HeroCarousel />
-    <div className="pt-14 bg-[#f8fafc]">
+    <div className="pt-14 bg-[#eef2f6]">
       <NoticesAndDeadlines />
     </div>
     <AboutConference />
@@ -44,7 +44,7 @@ export const App: React.FC = () => {
   return (
     <PortalProvider>
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-white text-slate-800">
+        <div className="min-h-screen flex flex-col bg-[#eef2f6] text-[#0f233c]">
           <Header onOpenSearch={() => setSearchOpen(true)} />
           <div className="flex-1">
             <Routes>

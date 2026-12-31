@@ -230,12 +230,12 @@ export const HeroCarousel: React.FC = () => {
           {HERO_STATS.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg bg-[#fef8e7] border border-amber-200/80 shadow-institutional px-4 py-4 text-center"
+              className="vcet-transition rounded-lg bg-[#f5efe0] border border-[#d8cbb0] shadow-institutional px-4 py-4 text-center hover:-translate-y-0.5"
             >
               <div className="text-base sm:text-xl font-extrabold text-[#0b2545]">
                 {stat.value}
               </div>
-              <div className="text-xs text-slate-600 font-medium mt-0.5">
+              <div className="text-xs text-[#334155] font-medium mt-0.5">
                 {stat.label}
               </div>
             </div>

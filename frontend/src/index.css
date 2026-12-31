@@ -4,27 +4,65 @@
 
 @layer base {
   html {
-    font-size: 17px;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    color: #1e293b;
+    font-size: 16.5px;
+    font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    color: #0f233c;
+    background-color: #eef2f6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
   }
 }
 
-@keyframes ticker-scroll {
-  0% {
-    transform: translateX(0);
+@layer components {
+  .vcet-transition {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  100% {
-    transform: translateX(-50%);
+
+  .vcet-card {
+    background-color: #f7f9fc;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 6px rgba(11, 37, 69, 0.06), 0 1px 2px rgba(11, 37, 69, 0.04);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vcet-card:hover {
+    transform: translateY(-2px);
+    border-color: #94a3b8;
+    box-shadow: 0 8px 22px -4px rgba(11, 37, 69, 0.12);
   }
 }
 
-.animate-ticker {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 40s linear infinite;
+@keyframes vcet-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-ticker:hover {
-  animation-play-state: paused;
+.vcet-dropdown-enter {
+  animation: vcet-fade-slide 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

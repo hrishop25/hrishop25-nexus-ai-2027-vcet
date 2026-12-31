@@ -35,19 +35,19 @@ export const RegistrationAndFees: React.FC = () => {
   };
 
   return (
-    <section id="register" className="py-16 bg-[#f8fafc] border-b border-slate-200">
+    <section id="register" className="py-16 bg-[#eef2f6] border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Registration Fees */}
         <div className="space-y-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e3a5f]">
-              <IndianRupee className="w-4 h-4 text-[#e5a916]" />
+              <IndianRupee className="w-4 h-4 text-[#d49b12]" />
               Delegate Registration
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2545] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f233c] tracking-tight">
               Registration Fees
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#334155]">
               Applicable for both Online and Offline (Hybrid) participants. Registration
               and Camera-Ready Submission deadline: <strong>28 February 2027</strong>.
             </p>
@@ -59,10 +59,10 @@ export const RegistrationAndFees: React.FC = () => {
               return (
                 <div
                   key={fee.id}
-                  className={`rounded-xl p-6 flex flex-col justify-between border transition-all ${
+                  className={`vcet-transition rounded-xl p-6 flex flex-col justify-between border ${
                     featured
-                      ? 'bg-[#0b2545] text-white border-[#0b2545] shadow-institutional'
-                      : 'bg-white text-slate-800 border-slate-200 shadow-card'
+                      ? 'bg-[#0b2545] text-[#f1f5f9] border-[#0b2545] shadow-institutional'
+                      : 'bg-[#f7f9fc] text-[#0f233c] border-slate-300 shadow-card hover:border-slate-400'
                   }`}
                 >
                   <div>
@@ -71,7 +71,7 @@ export const RegistrationAndFees: React.FC = () => {
                     </div>
                     <h3
                       className={`text-lg font-extrabold mt-1 ${
-                        featured ? 'text-white' : 'text-[#0b2545]'
+                        featured ? 'text-[#f1f5f9]' : 'text-[#0f233c]'
                       }`}
                     >
                       {fee.category}
@@ -80,7 +80,7 @@ export const RegistrationAndFees: React.FC = () => {
                       <span className="text-3xl font-extrabold">{fee.amount}</span>
                       <span
                         className={`text-xs ${
-                          featured ? 'text-slate-300' : 'text-slate-500'
+                          featured ? 'text-slate-300' : 'text-slate-600'
                         }`}
                       >
                         per paper / delegate
@@ -91,7 +91,7 @@ export const RegistrationAndFees: React.FC = () => {
                       {fee.inclusions.map((inc) => (
                         <li key={inc} className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-[#e5a916] shrink-0 mt-0.5" />
-                          <span className={featured ? 'text-slate-200' : 'text-slate-600'}>
+                          <span className={featured ? 'text-slate-200' : 'text-[#334155]'}>
                             {inc}
                           </span>
                         </li>
@@ -101,10 +101,10 @@ export const RegistrationAndFees: React.FC = () => {
 
                   <a
                     href="#query-desk"
-                    className={`mt-6 block text-center py-2.5 px-4 rounded-md font-bold text-sm transition-colors ${
+                    className={`vcet-transition mt-6 block text-center py-2.5 px-4 rounded-md font-bold text-sm ${
                       featured
-                        ? 'bg-[#e5a916] hover:bg-[#cf950b] text-[#0b2545]'
-                        : 'bg-[#0b2545] hover:bg-[#0d2b4d] text-white'
+                        ? 'bg-[#e5a916] hover:bg-[#d49b12] text-[#0b2545]'
+                        : 'bg-[#0b2545] hover:bg-[#0d2b4d] text-[#f1f5f9]'
                     }`}
                   >
                     Inquire / Register
@@ -118,7 +118,7 @@ export const RegistrationAndFees: React.FC = () => {
         {/* Paper & Registration Query Desk */}
         <div
           id="query-desk"
-          className="bg-white rounded-xl border border-slate-200 shadow-card p-6 sm:p-8"
+          className="bg-[#f7f9fc] rounded-xl border border-slate-300 shadow-card p-6 sm:p-8"
         >
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-3">
