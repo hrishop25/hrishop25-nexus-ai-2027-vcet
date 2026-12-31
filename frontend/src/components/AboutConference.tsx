@@ -4,7 +4,7 @@ import { CONFERENCE_META } from '../data/conferenceData';
 
 export const AboutConference: React.FC = () => {
   return (
-    <section id="about" className="py-16 bg-[#e5ebf3] border-b border-slate-300">
+    <section id="about" className="py-16 bg-[#d2dce9] border-b border-[#b0c0d4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Editorial Overview */}
@@ -90,11 +90,11 @@ export const AboutConference: React.FC = () => {
               </div>
             </div>
 
-            <div className="vcet-card rounded-xl p-5 flex items-start gap-3.5">
-              <Building2 className="w-5 h-5 text-[#0b2545] shrink-0 mt-0.5" />
+            <div className="rounded-xl bg-[#153257] border border-[#2c4f7c] p-5 flex items-start gap-3.5 text-[#f1f5f9] shadow-card">
+              <Building2 className="w-5 h-5 text-[#fbbf24] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-[#0f233c]">Host Institution</h4>
-                <p className="text-xs text-[#334155] leading-relaxed">
+                <h4 className="text-sm font-bold text-[#fbbf24]">Host Institution</h4>
+                <p className="text-xs text-slate-200 leading-relaxed">
                   {CONFERENCE_META.venue}
                 </p>
               </div>

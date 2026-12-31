@@ -7,11 +7,11 @@ export const NoticesAndDeadlines: React.FC = () => {
   const { announcements } = usePortal();
 
   return (
-    <section id="notices" className="py-14 bg-[#eef2f6] border-b border-slate-300">
+    <section id="notices" className="py-14 bg-[#dce4ef] border-b border-[#b8c7da]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-8">
           {/* Left Column: Notices & Circulars */}
-          <div className="lg:col-span-7 bg-[#f7f9fc] rounded-xl border border-slate-300 shadow-card overflow-hidden flex flex-col">
+          <div className="lg:col-span-7 bg-[#edf2f8] rounded-xl border border-[#b8c7da] shadow-card overflow-hidden flex flex-col">
             <div className="bg-[#0b2545] text-[#f1f5f9] px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Bell className="w-4 h-4 text-[#fbbf24]" />
@@ -69,7 +69,7 @@ export const NoticesAndDeadlines: React.FC = () => {
           {/* Right Column: Important Dates (Tentative) */}
           <div
             id="dates"
-            className="lg:col-span-5 bg-[#f7f9fc] rounded-xl border border-slate-300 shadow-card overflow-hidden flex flex-col"
+            className="lg:col-span-5 bg-[#edf2f8] rounded-xl border border-[#b8c7da] shadow-card overflow-hidden flex flex-col"
           >
             <div className="bg-[#1e3a5f] text-[#f1f5f9] px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">

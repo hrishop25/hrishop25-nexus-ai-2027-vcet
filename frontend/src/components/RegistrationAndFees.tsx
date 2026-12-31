@@ -35,7 +35,7 @@ export const RegistrationAndFees: React.FC = () => {
   };
 
   return (
-    <section id="register" className="py-16 bg-[#eef2f6] border-b border-slate-300">
+    <section id="register" className="py-16 bg-[#dce4ef] border-b border-[#b8c7da]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Registration Fees */}
         <div className="space-y-6">
@@ -107,7 +107,7 @@ export const RegistrationAndFees: React.FC = () => {
         {/* Paper & Registration Query Desk (Complementary Steel-Blue / Slate Theme, Non-Yellow) */}
         <div
           id="query-desk"
-          className="bg-[#f7f9fc] rounded-xl border border-[#b6c8dc] shadow-card p-6 sm:p-8"
+          className="bg-[#e8eff7] rounded-xl border border-[#a8bdd4] shadow-card p-6 sm:p-8"
         >
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-3">

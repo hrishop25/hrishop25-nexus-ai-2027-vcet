@@ -76,10 +76,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
     <header className="sticky top-0 z-40 w-full shadow-md">
       {/* Institutional Banner matching VCET diagonal slate-blue light header */}
       <div
-        className="border-b border-slate-300/80 relative overflow-hidden"
+        className="border-b border-[#b0c4db] relative overflow-hidden"
         style={{
           background:
-            'linear-gradient(108deg, #b8cce0 0%, #d4e2f0 22%, #eef4fa 38%, #ffffff 50%, #eef4fa 62%, #d4e2f0 78%, #b8cce0 100%)',
+            'linear-gradient(108deg, #aec4dc 0%, #c6d8ec 22%, #dde8f4 38%, #eaf1f8 50%, #dde8f4 62%, #c6d8ec 78%, #aec4dc 100%)',
         }}
       >
         <div

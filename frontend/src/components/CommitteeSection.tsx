@@ -109,7 +109,7 @@ export const CommitteeSection: React.FC = () => {
   const generalChair = committee.filter((m) => m.roleBadge === 'General Chair');
 
   return (
-    <section id="committee" className="py-16 bg-[#e5ebf3] border-b border-slate-300">
+    <section id="committee" className="py-16 bg-[#d2dce9] border-b border-[#b0c0d4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div className="rounded-xl bg-[#0b2545] border border-[#1e3a5f] p-5 sm:p-6 shadow-card space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#fde68a]">

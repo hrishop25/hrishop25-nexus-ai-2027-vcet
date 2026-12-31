@@ -27,7 +27,7 @@ export const TracksSection: React.FC = () => {
   }, [selectedDomain, filterText]);
 
   return (
-    <section id="tracks" className="py-16 bg-[#eef2f6] border-b border-slate-300">
+    <section id="tracks" className="py-16 bg-[#dce4ef] border-b border-[#b8c7da]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Section Header Banner */}
         <div className="rounded-xl bg-[#0b2545] border border-[#1e3a5f] p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-end justify-between gap-4">
