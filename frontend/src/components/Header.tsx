@@ -121,8 +121,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             <p className="text-[11px] sm:text-xs font-extrabold text-[#0b2545] mt-0.5">
               {CONFERENCE_META.institution.accreditation}
             </p>
-            <p className="text-[10px] sm:text-xs md:text-sm font-bold text-[#0b2545] uppercase tracking-tight mt-1">
-              {CONFERENCE_META.fullTitle} ({CONFERENCE_META.shortName})
+            <p className="text-xs sm:text-sm md:text-base font-extrabold text-[#0b2545] uppercase tracking-tight leading-snug mt-2">
+              {CONFERENCE_META.fullTitle}{' '}
+              <span className="inline-block px-2 py-0.5 ml-1 rounded bg-[#0b2545] text-[#fbbf24] font-extrabold tracking-wide align-middle">
+                {CONFERENCE_META.shortName}
+              </span>
             </p>
           </div>
 
