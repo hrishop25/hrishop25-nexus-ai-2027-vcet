@@ -129,22 +129,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             </p>
           </div>
 
-          {/* Right: Conference & VIDYASTRA 2027 Partner Mark */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          {/* Right: Big Clickable VIDYASTRA 2027 Button */}
+          <a
+            href="/#about"
+            title="Explore VIDYASTRA 2027 — TechFest of VCET"
+            className="vcet-transition hidden md:inline-flex items-center gap-3 shrink-0 px-4 py-2.5 rounded-xl bg-[#0b2545] hover:bg-[#153257] border-2 border-[#fbbf24] shadow-md hover:shadow-lg hover:-translate-y-0.5 group"
+          >
             <img
               src={CONFERENCE_META.institution.vidyastraMarkPath}
               alt="VIDYASTRA 2027"
-              className="w-11 h-11 object-contain"
+              className="w-14 h-14 object-contain"
             />
-            <div className="text-left leading-tight border-l-2 border-[#e5a916] pl-2.5">
-              <div className="text-sm font-extrabold text-[#0b2545] tracking-tight">
+            <div className="text-left leading-tight border-l-2 border-[#fbbf24]/80 pl-3">
+              <div className="text-base sm:text-lg font-extrabold text-[#fbbf24] tracking-tight group-hover:text-white vcet-transition">
                 VIDYASTRA
               </div>
-              <div className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
-                TechFest 2027
+              <div className="text-xs font-bold text-[#fef3c7] uppercase tracking-wider mt-0.5">
+                TechFest 2027 &rarr;
               </div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
 
