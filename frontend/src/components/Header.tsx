@@ -129,22 +129,22 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             </p>
           </div>
 
-          {/* Right: Big Clickable VIDYASTRA 2027 Button */}
+          {/* Right: Big Clickable Transparent VIDYASTRA 2027 Button with VCET Crest */}
           <a
             href="/#about"
             title="Explore VIDYASTRA 2027 — TechFest of VCET"
-            className="vcet-transition hidden md:inline-flex items-center gap-3 shrink-0 px-4 py-2.5 rounded-xl bg-[#0b2545] hover:bg-[#153257] border-2 border-[#fbbf24] shadow-md hover:shadow-lg hover:-translate-y-0.5 group"
+            className="vcet-transition hidden md:inline-flex items-center gap-3 shrink-0 px-4 py-2 rounded-xl bg-transparent hover:bg-[#0b2545]/10 border border-[#0b2545]/25 hover:border-[#0b2545]/60 hover:-translate-y-0.5 group"
           >
             <img
-              src={CONFERENCE_META.institution.vidyastraMarkPath}
-              alt="VIDYASTRA 2027"
-              className="w-14 h-14 object-contain"
+              src={CONFERENCE_META.institution.crestPath}
+              alt="VCET Crest — VIDYASTRA 2027"
+              className="w-14 h-14 object-contain mix-blend-multiply brightness-[1.32] contrast-[1.35] saturate-0"
             />
-            <div className="text-left leading-tight border-l-2 border-[#fbbf24]/80 pl-3">
-              <div className="text-base sm:text-lg font-extrabold text-[#fbbf24] tracking-tight group-hover:text-white vcet-transition">
+            <div className="text-left leading-tight border-l-2 border-[#e5a916] pl-3">
+              <div className="text-base sm:text-lg font-extrabold text-[#0b2545] tracking-tight group-hover:text-[#1e3a5f] vcet-transition">
                 VIDYASTRA
               </div>
-              <div className="text-xs font-bold text-[#fef3c7] uppercase tracking-wider mt-0.5">
+              <div className="text-xs font-bold text-[#1e3a5f] uppercase tracking-wider mt-0.5">
                 TechFest 2027 &rarr;
               </div>
             </div>
