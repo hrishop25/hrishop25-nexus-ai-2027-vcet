@@ -24,26 +24,32 @@ nexus-ai-2027-vcet/
 
 ## Local Development
 
+### Full-Stack (Frontend + Backend Together)
+From the repository root (`nexus-ai-2027-vcet/`):
+```bash
+npm run dev
+```
+This starts the Express API on `http://localhost:5000` and the Vite React app on `http://localhost:5173` (with `/api` automatically proxied to `:5000`).
+
 ### 1. Frontend (React + Vite)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-The frontend runs on `http://localhost:5173`.
 To build for production:
 ```bash
 npm run build
 ```
 
-### 2. Optional Backend (Express + MongoDB + JWT)
+### 2. Backend (Express + MongoDB + JWT)
 ```bash
 cd backend
 cp .env.example .env
 npm install
 npm run dev
 ```
-The API listens on `http://localhost:5000`. Point `frontend/.env` (`VITE_API_BASE_URL=http://localhost:5000`) to connect the `/admin` portal to the live backend. Without a backend, `/admin` operates in local JWT preview mode (`admin@vcet.edu.in` / `ChangeMe@Nexus2027`).
+The API listens on `http://localhost:5000`. In production (e.g. Vercel + Render/Railway), set `VITE_API_BASE_URL` in `frontend/.env` to your deployed backend URL. Without a live backend, `/admin` falls back to local JWT preview mode (`admin@vcet.edu.in` / `ChangeMe@Nexus2027`).
 
 ## Vercel Deployment Notes
 - Set **Root Directory** to `frontend`.

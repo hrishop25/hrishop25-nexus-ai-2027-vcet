@@ -3,8 +3,14 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,19 +25,117 @@ app.use(
 );
 app.use(express.json());
 
-// Optional MongoDB connection with graceful in-memory fallback
-let useMongo = false;
-if (process.env.MONGODB_URI) {
-  mongoose
-    .connect(process.env.MONGODB_URI)
-    .then(() => {
-      useMongo = true;
-      console.log('Connected to MongoDB');
-    })
-    .catch((err) => {
-      console.warn('MongoDB unavailable, using in-memory store:', err.message);
-    });
-}
+const SEED_ANNOUNCEMENTS = [
+  {
+    id: 'ann-1',
+    title: 'Call for Papers Open — NEXUS-AI 2027 across 9 Interdisciplinary Tracks',
+    tag: 'NEW',
+    date: 'Updated Dec 2026',
+    summary:
+      'Researchers, faculty, students, and industry practitioners are invited to submit original manuscripts before 31 January 2027.',
+    link: '#tracks',
+  },
+  {
+    id: 'ann-2',
+    title: 'Organised under VIDYASTRA 2027, the TechFest of VCET (Hybrid Mode)',
+    tag: 'VIDYASTRA',
+    date: '20 March 2027',
+    summary:
+      'Participate in person at VCET Campus, Vasai Road (W) or join virtually via our hybrid conference tracks.',
+    link: '#about',
+  },
+  {
+    id: 'ann-3',
+    title: 'Scopus-Indexed Proceedings Consideration for Selected Peer-Reviewed Papers',
+    tag: 'PUBLICATION',
+    date: '2027 Proceedings',
+    summary:
+      'Selected peer-reviewed papers will be considered for publication in Scopus-indexed proceedings/book series. Publication partner details will be announced on confirmation.',
+    link: '#publication',
+  },
+  {
+    id: 'ann-4',
+    title: 'Paper Submission Deadline: 31 January 2027 (Tentative)',
+    tag: 'DEADLINE',
+    date: '31 Jan 2027',
+    summary:
+      'Notification of Acceptance on 20 February 2027; Registration & Camera-Ready Submission by 28 February 2027.',
+    link: '#dates',
+  },
+];
+
+const SEED_COMMITTEE = [
+  {
+    id: 'vikas-vartak',
+    name: 'Shri. Vikas Vartak',
+    roleBadge: 'Chief Patron',
+    designation: 'President, Vidyavardhini.',
+    photoPath: '/assets/committee/vikas-vartak.jpg',
+    bio: 'Providing visionary institutional leadership and guiding Vidyavardhini Trust’s mission of accessible, high-quality technical education.',
+  },
+  {
+    id: 'shantaram-jadhav',
+    name: 'Shri. Shantaram Jadhav',
+    roleBadge: 'Patron',
+    designation: 'Vice President, Vidyavardhini.',
+    photoPath: '/assets/committee/shantaram-jadhav.jpg',
+    bio: 'Supporting academic excellence, research infrastructure, and industry-academia initiatives across Vidyavardhini institutions.',
+  },
+  {
+    id: 'pandurang-naik',
+    name: 'Shri. Pandurang Naik',
+    roleBadge: 'Patron',
+    designation: 'Vice President, Vidyavardhini.',
+    photoPath: '/assets/committee/pandurang-naik.jpg',
+    bio: 'Championing student innovation, community development, and institutional growth at Vidyavardhini.',
+  },
+  {
+    id: 'pd-kodolikar',
+    name: 'Shri. P. D. Kodolikar',
+    roleBadge: 'Patron',
+    designation: 'Vice President, Vidyavardhini.',
+    photoPath: '/assets/committee/pd-kodolikar.jpg',
+    bio: 'Advancing governance, academic quality assurance, and strategic partnerships for VCET.',
+  },
+  {
+    id: 'bhausaheb-mohol',
+    name: 'Shri. Bhausaheb Mohol',
+    roleBadge: 'Patron',
+    designation: 'Secretary, Vidyavardhini.',
+    photoPath: '/assets/committee/bhausaheb-mohol.jpg',
+    bio: 'Overseeing institutional administration, campus development, and national-level academic events.',
+  },
+  {
+    id: 'hasmukhbhai-shah',
+    name: 'Shri. Hasmukhbhai Shah',
+    roleBadge: 'Patron',
+    designation: 'Treasurer, Vidyavardhini.',
+    photoPath: '/assets/committee/hasmukhbhai-shah.jpg',
+    bio: 'Stewarding sustainable institutional resources and research grant initiatives at Vidyavardhini.',
+  },
+  {
+    id: 'rakesh-himte',
+    name: 'Dr. Rakesh Himte',
+    roleBadge: 'General Chair',
+    designation: 'Principal, VCET.',
+    photoPath: '/assets/committee/rakesh-himte.jpg',
+    bio: 'Leading VCET’s autonomous academic vision, interdisciplinary research culture, and NEXUS-AI 2027 under VIDYASTRA 2027.',
+  },
+];
+
+const SEED_QUERIES = [
+  {
+    id: 'qry-101',
+    name: 'Dr. Ananya Deshmukh',
+    email: 'ananya.deshmukh@example.edu',
+    affiliation: 'University of Mumbai',
+    category: 'Paper Submission',
+    track: 'Artificial Intelligence and Data Science',
+    message: 'Is LaTeX template mandatory for initial review submission before 31 January 2027?',
+    status: 'Reviewed',
+    createdAt: '2026-12-28T10:30:00.000Z',
+  },
+];
 
 const announcementSchema = new mongoose.Schema({
   id: String,
@@ -68,10 +172,32 @@ const CommitteeModel = mongoose.model('CommitteeMember', committeeSchema);
 const QueryModel = mongoose.model('PaperQuery', querySchema);
 
 const memoryStore = {
-  announcements: [],
-  committee: [],
-  queries: [],
+  announcements: [...SEED_ANNOUNCEMENTS],
+  committee: [...SEED_COMMITTEE],
+  queries: [...SEED_QUERIES],
 };
+
+let useMongo = false;
+if (process.env.MONGODB_URI) {
+  mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(async () => {
+      useMongo = true;
+      console.log('Connected to MongoDB');
+      if ((await AnnouncementModel.countDocuments()) === 0) {
+        await AnnouncementModel.insertMany(SEED_ANNOUNCEMENTS);
+      }
+      if ((await CommitteeModel.countDocuments()) === 0) {
+        await CommitteeModel.insertMany(SEED_COMMITTEE);
+      }
+      if ((await QueryModel.countDocuments()) === 0) {
+        await QueryModel.insertMany(SEED_QUERIES);
+      }
+    })
+    .catch((err) => {
+      console.warn('MongoDB unavailable, using in-memory store:', err.message);
+    });
+}
 
 const requireAuth = (req, res, next) => {
   const authHeader = req.headers.authorization || '';
@@ -187,6 +313,15 @@ app.patch('/api/queries/:id', requireAuth, async (req, res) => {
   );
   return res.json({ ok: true });
 });
+
+// Optional single-server static frontend hosting when frontend/dist is built
+const frontendDist = path.resolve(__dirname, '../frontend/dist');
+if (process.env.SERVE_FRONTEND === 'true' && fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`NEXUS-AI 2027 API listening on http://localhost:${PORT}`);

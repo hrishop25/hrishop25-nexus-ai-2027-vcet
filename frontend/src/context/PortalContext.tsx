@@ -27,7 +27,7 @@ interface PortalContextValue {
 
 const PortalContext = createContext<PortalContextValue | undefined>(undefined);
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const STORAGE_KEYS = {
   ANNOUNCEMENTS: 'nexus_ai_2027_announcements',
   COMMITTEE: 'nexus_ai_2027_committee',
@@ -56,8 +56,8 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   );
   const [apiOnline, setApiOnline] = useState(false);
 
+  // Probe backend health (works via Vite /api proxy in dev or VITE_API_BASE_URL in prod)
   useEffect(() => {
-    if (!API_BASE) return;
     fetch(`${API_BASE}/api/health`)
       .then((res) => {
         if (res.ok) setApiOnline(true);
@@ -65,8 +65,9 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       .catch(() => setApiOnline(false));
   }, []);
 
+  // Load public announcements and committee from backend when online
   useEffect(() => {
-    if (!apiOnline || !API_BASE) return;
+    if (!apiOnline) return;
     Promise.all([
       fetch(`${API_BASE}/api/announcements`).then((r) => (r.ok ? r.json() : null)),
       fetch(`${API_BASE}/api/committee`).then((r) => (r.ok ? r.json() : null)),
@@ -77,6 +78,26 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       })
       .catch(() => {});
   }, [apiOnline]);
+
+  // Load protected queries when admin is authenticated against backend
+  useEffect(() => {
+    if (!apiOnline || !adminToken) return;
+    fetch(`${API_BASE}/api/queries`, {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    })
+      .then((res) => {
+        if (res.status === 401) {
+          localStorage.removeItem(STORAGE_KEYS.TOKEN);
+          setAdminToken(null);
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
+      .then((data) => {
+        if (Array.isArray(data)) setQueries(data);
+      })
+      .catch(() => {});
+  }, [apiOnline, adminToken]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.ANNOUNCEMENTS, JSON.stringify(announcements));
@@ -91,7 +112,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [queries]);
 
   const loginAdmin = async (email: string, password: string) => {
-    if (apiOnline && API_BASE) {
+    if (apiOnline) {
       try {
         const res = await fetch(`${API_BASE}/api/auth/login`, {
           method: 'POST',
@@ -108,7 +129,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       }
     }
 
-    // Local/static preview fallback when optional backend is not running
+    // Local/static preview fallback when backend is not running
     if (email === 'admin@vcet.edu.in' && password === 'ChangeMe@Nexus2027') {
       const demoJwt = `local-jwt.${btoa(JSON.stringify({ email, role: 'admin', exp: Date.now() + 86400000 }))}.sig`;
       localStorage.setItem(STORAGE_KEYS.TOKEN, demoJwt);
@@ -128,7 +149,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const addAnnouncement = async (item: Omit<AnnouncementItem, 'id'>) => {
     const newItem: AnnouncementItem = { ...item, id: `ann-${Date.now()}` };
-    if (apiOnline && API_BASE && adminToken) {
+    if (apiOnline && adminToken) {
       try {
         const res = await fetch(`${API_BASE}/api/announcements`, {
           method: 'POST',
@@ -151,7 +172,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const deleteAnnouncement = async (id: string) => {
-    if (apiOnline && API_BASE && adminToken) {
+    if (apiOnline && adminToken) {
       await fetch(`${API_BASE}/api/announcements/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${adminToken}` },
@@ -161,7 +182,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const updateCommitteeMember = async (member: CommitteeMember) => {
-    if (apiOnline && API_BASE && adminToken) {
+    if (apiOnline && adminToken) {
       await fetch(`${API_BASE}/api/committee/${member.id}`, {
         method: 'PUT',
         headers: {
@@ -181,19 +202,28 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       status: 'Open',
       createdAt: new Date().toISOString(),
     };
-    if (apiOnline && API_BASE) {
-      await fetch(`${API_BASE}/api/queries`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newQuery),
-      }).catch(() => {});
+    if (apiOnline) {
+      try {
+        const res = await fetch(`${API_BASE}/api/queries`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newQuery),
+        });
+        if (res.ok) {
+          const saved = await res.json();
+          setQueries((prev) => [saved, ...prev]);
+          return { ok: true };
+        }
+      } catch {
+        // fallback below
+      }
     }
     setQueries((prev) => [newQuery, ...prev]);
     return { ok: true };
   };
 
   const updateQueryStatus = async (id: string, status: PaperQuery['status']) => {
-    if (apiOnline && API_BASE && adminToken) {
+    if (apiOnline && adminToken) {
       await fetch(`${API_BASE}/api/queries/${id}`, {
         method: 'PATCH',
         headers: {
