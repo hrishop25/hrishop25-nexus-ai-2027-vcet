@@ -14,12 +14,12 @@ export const NoticesAndDeadlines: React.FC = () => {
           <div className="lg:col-span-7 bg-[#f7f9fc] rounded-xl border border-slate-300 shadow-card overflow-hidden flex flex-col">
             <div className="bg-[#0b2545] text-[#f1f5f9] px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Bell className="w-4 h-4 text-[#e5a916]" />
-                <h3 className="font-bold text-sm sm:text-base tracking-tight">
+                <Bell className="w-4 h-4 text-[#fbbf24]" />
+                <h3 className="font-bold text-sm sm:text-base tracking-tight text-[#fbbf24]">
                   Notices &amp; Conference Updates
                 </h3>
               </div>
-              <span className="px-2 py-0.5 rounded bg-[#e5a916] text-[#0b2545] text-[10px] font-extrabold uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded bg-[#fbbf24] text-[#0b2545] text-[10px] font-extrabold uppercase tracking-wider">
                 Official Bulletin
               </span>
             </div>
@@ -45,10 +45,10 @@ export const NoticesAndDeadlines: React.FC = () => {
                         {item.date}
                       </span>
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-[#0f233c]">
+                    <h4 className="text-sm sm:text-base font-bold text-[#0b2545] border-l-2 border-[#fbbf24] pl-2.5">
                       {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#1e3a5f] leading-relaxed pl-3">
                       {item.summary}
                     </p>
                   </div>
@@ -73,12 +73,12 @@ export const NoticesAndDeadlines: React.FC = () => {
           >
             <div className="bg-[#1e3a5f] text-[#f1f5f9] px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <CalendarClock className="w-4 h-4 text-[#e5a916]" />
-                <h3 className="font-bold text-sm sm:text-base tracking-tight">
+                <CalendarClock className="w-4 h-4 text-[#fbbf24]" />
+                <h3 className="font-bold text-sm sm:text-base tracking-tight text-[#fbbf24]">
                   Important Dates (Tentative)
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-200">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#fde68a]">
                 2027 Schedule
               </span>
             </div>

@@ -29,17 +29,17 @@ export const TracksSection: React.FC = () => {
   return (
     <section id="tracks" className="py-16 bg-[#eef2f6] border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        {/* Section Header Banner */}
+        <div className="rounded-xl bg-[#0b2545] border border-[#1e3a5f] p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e3a5f]">
-              <Layers className="w-4 h-4 text-[#d49b12]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#fde68a]">
+              <Layers className="w-4 h-4 text-[#fbbf24]" />
               Call for Papers
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f233c] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#fbbf24] tracking-tight">
               Nine Interdisciplinary Conference Tracks
             </h2>
-            <p className="text-sm text-[#334155] max-w-2xl">
+            <p className="text-sm text-[#fef3c7] max-w-2xl">
               Original, unpublished research manuscripts are invited across all nine
               departments and thematic tracks of NEXUS-AI 2027.
             </p>
@@ -53,7 +53,7 @@ export const TracksSection: React.FC = () => {
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
               placeholder="Filter tracks or keywords..."
-              className="vcet-transition w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 bg-[#f7f9fc] text-sm text-[#0f233c] placeholder:text-slate-500 focus:outline-none focus:border-[#0b2545]"
+              className="vcet-transition w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 bg-[#f7f9fc] text-sm text-[#0f233c] placeholder:text-slate-500 focus:outline-none focus:border-[#fbbf24]"
             />
           </div>
         </div>
@@ -87,29 +87,30 @@ export const TracksSection: React.FC = () => {
           {filteredTracks.map((track) => (
             <article
               key={track.id}
-              className="vcet-card rounded-xl p-5 flex flex-col justify-between"
+              className="vcet-card rounded-xl overflow-hidden flex flex-col justify-between"
             >
-              <div className="space-y-3">
+              {/* Deep Navy Header Band with Bright Golden-Yellow Main Heading + Complementary Subheading */}
+              <div className="bg-[#0b2545] p-5 space-y-2.5 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded bg-[#0b2545] text-[#e5a916] text-xs font-extrabold">
+                  <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded bg-[#fbbf24] text-[#0b2545] text-xs font-extrabold">
                     Track 0{track.id}
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-600">
+                  <span className="text-[11px] font-semibold text-slate-300">
                     {track.domain}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-extrabold text-[#0f233c] leading-snug">
+                  <h3 className="text-base font-extrabold text-[#fbbf24] leading-snug">
                     {track.department}
                   </h3>
-                  <p className="text-sm text-[#334155] font-medium mt-1.5 leading-relaxed">
+                  <p className="text-sm text-[#fef3c7] font-medium mt-1.5 leading-relaxed">
                     {track.title}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-1.5">
+              <div className="p-4 bg-[#f7f9fc] border-t border-slate-200 flex flex-wrap gap-1.5">
                 {track.keywords.map((kw) => (
                   <span
                     key={kw}
