@@ -79,10 +79,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         className="border-b border-slate-300/80 relative overflow-hidden"
         style={{
           background:
-            'linear-gradient(115deg, #d7e5f3 0%, #eef4fa 26%, #ffffff 50%, #eef4fa 74%, #d7e5f3 100%)',
+            'linear-gradient(108deg, #b8cce0 0%, #d4e2f0 22%, #eef4fa 38%, #ffffff 50%, #eef4fa 62%, #d4e2f0 78%, #b8cce0 100%)',
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-35"
+          style={{
+            backgroundImage:
+              'linear-gradient(125deg, transparent 0%, transparent 18%, rgba(255,255,255,0.7) 18.4%, transparent 19%, transparent 81%, rgba(255,255,255,0.7) 81.4%, transparent 82%)',
+          }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-4">
           {/* Left: Vidyavardhini Circular Crest */}
           <Link to="/" className="shrink-0 flex items-center">
             {!crestError ? (
@@ -90,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 src={CONFERENCE_META.institution.crestPath}
                 alt="Vidyavardhini VCET Crest"
                 onError={() => setCrestError(true)}
-                className="w-16 h-16 sm:w-24 sm:h-24 object-contain mix-blend-multiply"
+                className="w-16 h-16 sm:w-24 sm:h-24 object-contain mix-blend-multiply brightness-[1.32] contrast-[1.35] saturate-0"
               />
             ) : (
               <div className="w-16 h-16 rounded-full bg-white border-2 border-[#0b2545] flex items-center justify-center text-[#0b2545] font-extrabold text-sm">
