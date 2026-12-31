@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect x="6" y="6" width="108" height="108" rx="20" fill="#0d2b4d" stroke="#e5a916" stroke-width="3" />
+  <path d="M36 36L60 84L84 36" stroke="#e5a916" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M48 36L60 60L72 36" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="60" y="102" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">VIDYASTRA</text>
+</svg>

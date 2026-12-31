@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#0b2545" stroke="#e5a916" stroke-width="4" />
+  <circle cx="60" cy="60" r="46" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="3 3" />
+  <path d="M60 22L86 34V61C86 78.5 74.5 92.2 60 98C45.5 92.2 34 78.5 34 61V34L60 22Z" fill="#0d2b4d" stroke="#e5a916" stroke-width="2.5" />
+  <path d="M46 47L60 77L74 47" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="60" cy="39" r="4" fill="#e5a916" />
+  <text x="60" y="90" text-anchor="middle" fill="#e5a916" font-family="sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.5">VCET</text>
+</svg>
