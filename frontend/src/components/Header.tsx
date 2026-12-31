@@ -145,13 +145,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         </div>
       </div>
 
-      {/* Primary Deep Navy Navigation Bar with Gold Links */}
+      {/* Primary Deep Navy Navigation Bar with Gold Links + Separated Admin Pill */}
       <nav
         aria-label="Primary Conference Navigation"
         className="bg-[#0b2545] border-b border-white/10 relative"
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between md:justify-center h-11 gap-1">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-11 gap-2">
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -162,7 +162,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             <span>Menu</span>
           </button>
 
-          <div className="hidden md:flex items-center gap-1 lg:gap-2 h-full">
+          {/* Public Conference Links */}
+          <div className="hidden md:flex flex-1 items-center justify-center gap-1 lg:gap-2 h-full">
             <Link
               to="/"
               className="px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#e5a916] hover:text-white transition-colors"
@@ -225,13 +226,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 </div>
               );
             })}
+          </div>
 
+          {/* Visually Separated Admin Pill on the Far Right */}
+          <div className="shrink-0 flex items-center">
             <Link
               to={location.pathname === '/admin' ? '/' : '/admin'}
-              className="px-2.5 h-full inline-flex items-center gap-1 text-xs lg:text-sm font-semibold text-white/90 hover:text-[#e5a916] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#e5a916]/60 bg-[#0d2b4d] hover:bg-[#1e3a5f] text-xs font-bold text-white transition-colors whitespace-nowrap shadow-sm"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#e5a916]" />
-              {location.pathname === '/admin' ? 'Conference' : 'Admin'}
+              <span>{location.pathname === '/admin' ? 'Back to Site' : 'Admin'}</span>
             </Link>
           </div>
         </div>

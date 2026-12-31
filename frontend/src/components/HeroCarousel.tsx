@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ImageIcon,
+  Star,
+} from 'lucide-react';
 import { CONFERENCE_META } from '../data/conferenceData';
 
 interface HeroSlide {
@@ -9,6 +15,9 @@ interface HeroSlide {
   subheadline: string;
   dateVenue: string;
   organisedLine: string;
+  imagePath: string;
+  imageAlt: string;
+  caption: string;
 }
 
 const SLIDES: HeroSlide[] = [
@@ -19,6 +28,9 @@ const SLIDES: HeroSlide[] = [
     subheadline: CONFERENCE_META.fullTitle,
     dateVenue: `${CONFERENCE_META.date} • Mode: ${CONFERENCE_META.mode}`,
     organisedLine: `Organised by Vidyavardhini's College of Engineering and Technology (VCET) under ${CONFERENCE_META.organisedUnder}`,
+    imagePath: '/assets/hero/slide-1.jpg',
+    imageAlt: 'VCET Auditorium and NEXUS-AI 2027 Conference Stage',
+    caption: 'VCET Campus, Vasai Road (W) — NEXUS-AI 2027 under VIDYASTRA 2027',
   },
   {
     eyebrow: 'NINE INTERDISCIPLINARY TRACKS • CALL FOR PAPERS',
@@ -29,6 +41,22 @@ const SLIDES: HeroSlide[] = [
     dateVenue: 'Paper Submission Deadline: 31 January 2027 (Tentative)',
     organisedLine:
       'Selected peer-reviewed papers will be considered for publication in Scopus-indexed proceedings/book series.',
+    imagePath: '/assets/hero/slide-2.jpg',
+    imageAlt: 'Technical paper presentations and interdisciplinary sessions at VCET',
+    caption: 'Nine Interdisciplinary Tracks — Paper Submission Open till 31 Jan 2027',
+  },
+  {
+    eyebrow: 'HYBRID MODE • ONLINE & OFFLINE PARTICIPATION',
+    tagline: 'Connecting global scholars and industry delegates at VCET.',
+    headline: 'Hybrid Conference 2027',
+    subheadline:
+      'Join in person at Vidyavardhini’s College of Engineering & Technology, Vasai Road (W), or present virtually across all conference tracks.',
+    dateVenue: 'Registration & Camera-Ready Submission: 28 February 2027',
+    organisedLine:
+      'Faculty / Researchers: ₹2,000 • Students: ₹1,500 • Industry Delegates: ₹3,000',
+    imagePath: '/assets/hero/slide-3.jpg',
+    imageAlt: 'Hybrid conference sessions and delegate networking at VCET',
+    caption: 'Hybrid Mode (Online & Offline) — Saturday, 20 March 2027',
   },
 ];
 
@@ -41,15 +69,32 @@ const HERO_STATS = [
 
 export const HeroCarousel: React.FC = () => {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
+    if (paused) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % SLIDES.length);
-    }, 7000);
+    }, 6500);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
+
+  const goPrev = () => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  const goNext = () => setActive((prev) => (prev + 1) % SLIDES.length);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    }
+  };
 
   const slide = SLIDES[active];
+  const imgFailed = Boolean(failedImages[active]);
 
   return (
     <section className="relative bg-[#0b2545] text-white pb-16">
@@ -96,101 +141,90 @@ export const HeroCarousel: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Framed Auditorium / Stage Visual */}
+          {/* Right Framed Photo Carousel */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-xl overflow-hidden border-2 border-white/80 shadow-2xl bg-[#081b33] aspect-[16/10]">
-              <svg
-                viewBox="0 0 800 500"
-                className="w-full h-full object-cover"
-                role="img"
-                aria-label="VCET Conference Auditorium Stage — NEXUS-AI 2027"
-              >
-                <defs>
-                  <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#1e3a5f" />
-                    <stop offset="100%" stopColor="#0b2545" />
-                  </linearGradient>
-                  <linearGradient id="stageGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#8b5e34" />
-                    <stop offset="100%" stopColor="#5c3d22" />
-                  </linearGradient>
-                </defs>
+            <div
+              tabIndex={0}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="NEXUS-AI 2027 Conference Highlights"
+              onKeyDown={handleKeyDown}
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              className="relative rounded-xl overflow-hidden border-2 border-white/80 shadow-2xl bg-[#081b33] aspect-[16/10] focus:outline-none focus:ring-2 focus:ring-[#e5a916]"
+            >
+              {!imgFailed ? (
+                <img
+                  src={slide.imagePath}
+                  alt={slide.imageAlt}
+                  onError={() =>
+                    setFailedImages((prev) => ({ ...prev, [active]: true }))
+                  }
+                  className="w-full h-full object-cover object-center transition-opacity duration-500"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-[#0d2b4d] via-[#12355e] to-[#081b33] flex flex-col items-center justify-center p-6 text-center">
+                  <div className="w-12 h-12 rounded-full bg-white/10 border border-[#e5a916]/50 flex items-center justify-center mb-3">
+                    <ImageIcon className="w-6 h-6 text-[#e5a916]" />
+                  </div>
+                  <div className="text-xs font-extrabold uppercase tracking-widest text-[#e5a916]">
+                    VCET Campus &amp; Conference Media Slot
+                  </div>
+                  <p className="text-sm sm:text-base font-bold text-white mt-1.5 max-w-md">
+                    {slide.caption}
+                  </p>
+                  <p className="text-[11px] text-slate-300 mt-2 font-mono bg-[#081b33]/70 px-2.5 py-1 rounded border border-white/10">
+                    Add photo at frontend/public{slide.imagePath}
+                  </p>
+                </div>
+              )}
 
-                {/* Auditorium ceiling & walls */}
-                <rect width="800" height="500" fill="url(#wallGrad)" />
-                <polygon points="0,0 800,0 710,90 90,90" fill="#081b33" opacity="0.65" />
-                <rect x="90" y="90" width="620" height="230" fill="#0d2b4d" stroke="#e5a916" strokeOpacity="0.35" strokeWidth="2" />
+              {/* Bottom Caption + Controls Overlay */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061529]/95 via-[#061529]/60 to-transparent px-4 py-3 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  {SLIDES.map((s, idx) => (
+                    <button
+                      key={s.imagePath}
+                      type="button"
+                      aria-label={`Go to slide ${idx + 1}`}
+                      onClick={() => setActive(idx)}
+                      className={`h-2 rounded-full transition-all ${
+                        active === idx
+                          ? 'w-7 bg-[#e5a916]'
+                          : 'w-2 bg-white/40 hover:bg-white/70'
+                      }`}
+                    />
+                  ))}
+                  <span className="hidden sm:inline text-[11px] text-slate-200 truncate ml-2">
+                    {slide.caption}
+                  </span>
+                </div>
 
-                {/* Stage Backdrop Banner */}
-                <rect x="195" y="112" width="410" height="175" rx="6" fill="#f8fafc" />
-                <rect x="195" y="112" width="410" height="28" rx="6" fill="#0b2545" />
-                <text x="400" y="130" textAnchor="middle" fill="#e5a916" fontSize="11" fontWeight="800" fontFamily="Plus Jakarta Sans, sans-serif">
-                  VIDYAVARDHINI&apos;S COLLEGE OF ENGINEERING &amp; TECHNOLOGY
-                </text>
-                <text x="400" y="178" textAnchor="middle" fill="#0b2545" fontSize="30" fontWeight="800" fontFamily="Plus Jakarta Sans, sans-serif">
-                  NEXUS-AI 2027
-                </text>
-                <text x="400" y="204" textAnchor="middle" fill="#1e3a5f" fontSize="11.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
-                  Next-Generation Intelligence for Sustainable Development
-                </text>
-                <rect x="305" y="222" width="190" height="24" rx="12" fill="#e5a916" />
-                <text x="400" y="238" textAnchor="middle" fill="#0b2545" fontSize="10.5" fontWeight="800" fontFamily="Plus Jakarta Sans, sans-serif">
-                  VIDYASTRA 2027 • 20 MARCH 2027
-                </text>
-
-                {/* Left & Right Standees */}
-                <rect x="115" y="150" width="62" height="125" rx="4" fill="#ffffff" />
-                <rect x="115" y="150" width="62" height="22" rx="4" fill="#0b2545" />
-                <text x="146" y="165" textAnchor="middle" fill="#e5a916" fontSize="8" fontWeight="800">VCET</text>
-                <text x="146" y="205" textAnchor="middle" fill="#0b2545" fontSize="9" fontWeight="800">9 TRACKS</text>
-
-                <rect x="623" y="150" width="62" height="125" rx="4" fill="#ffffff" />
-                <rect x="623" y="150" width="62" height="22" rx="4" fill="#0b2545" />
-                <text x="654" y="165" textAnchor="middle" fill="#e5a916" fontSize="8" fontWeight="800">HYBRID</text>
-                <text x="654" y="205" textAnchor="middle" fill="#0b2545" fontSize="8.5" fontWeight="800">VIDYASTRA</text>
-
-                {/* Stage Floor & Podium */}
-                <polygon points="70,320 730,320 780,380 20,380" fill="url(#stageGrad)" />
-                <rect x="275" y="280" width="250" height="40" fill="#e2e8f0" rx="3" />
-                <rect x="155" y="268" width="38" height="58" fill="#475569" rx="2" />
-
-                {/* Auditorium Seating Rows */}
-                <rect x="0" y="380" width="800" height="120" fill="#081b33" />
-                <g fill="#1e3a5f" opacity="0.9">
-                  <rect x="55" y="395" width="300" height="22" rx="6" />
-                  <rect x="445" y="395" width="300" height="22" rx="6" />
-                  <rect x="35" y="428" width="320" height="24" rx="6" />
-                  <rect x="445" y="428" width="320" height="24" rx="6" />
-                  <rect x="15" y="463" width="340" height="26" rx="6" />
-                  <rect x="445" y="463" width="340" height="26" rx="6" />
-                </g>
-              </svg>
-
-              {/* Carousel arrows */}
-              <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
-                  className="p-1.5 rounded bg-[#081b33]/80 hover:bg-[#0b2545] text-white border border-white/20"
-                  aria-label="Previous slide"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActive((prev) => (prev + 1) % SLIDES.length)}
-                  className="p-1.5 rounded bg-[#081b33]/80 hover:bg-[#0b2545] text-white border border-white/20"
-                  aria-label="Next slide"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    className="p-1.5 rounded bg-[#081b33]/85 hover:bg-[#0b2545] text-white border border-white/25 transition-colors"
+                    aria-label="Previous slide"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    className="p-1.5 rounded bg-[#081b33]/85 hover:bg-[#0b2545] text-white border border-white/25 transition-colors"
+                    aria-label="Next slide"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 4-Card Overlapping Stat Strip (matching reference screenshot) */}
+      {/* 4-Card Overlapping Stat Strip */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 -mb-24 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {HERO_STATS.map((stat) => (
