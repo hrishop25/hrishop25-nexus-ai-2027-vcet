@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               'linear-gradient(125deg, transparent 0%, transparent 18%, rgba(255,255,255,0.7) 18.4%, transparent 19%, transparent 81%, rgba(255,255,255,0.7) 81.4%, transparent 82%)',
           }}
         />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
           {/* Left: Vidyavardhini Circular Crest */}
           <Link to="/" className="shrink-0 flex items-center">
             {!crestError ? (
@@ -98,10 +98,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 src={CONFERENCE_META.institution.crestPath}
                 alt="Vidyavardhini VCET Crest"
                 onError={() => setCrestError(true)}
-                className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain mix-blend-multiply brightness-[1.32] contrast-[1.35] saturate-0"
+                className="w-14 h-14 sm:w-20 sm:h-20 object-contain mix-blend-multiply brightness-[1.32] contrast-[1.35] saturate-0"
               />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-white border-2 border-[#0b2545] flex items-center justify-center text-[#0b2545] font-extrabold text-sm">
+              <div className="w-14 h-14 rounded-full bg-white border-2 border-[#0b2545] flex items-center justify-center text-[#0b2545] font-extrabold text-sm">
                 VCET
               </div>
             )}
@@ -109,42 +109,42 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
 
           {/* Center: Exact VCET Lockup + Conference Title */}
           <div className="text-center flex-1 min-w-0 px-2">
-            <h1 className="text-xs sm:text-base md:text-lg font-extrabold tracking-tight text-[#0b2545] leading-snug">
+            <h1 className="text-xs sm:text-sm md:text-base font-extrabold tracking-tight text-[#0b2545] leading-tight">
               {CONFERENCE_META.institution.englishName}
             </h1>
-            <p className="font-devanagari text-[11px] sm:text-sm font-semibold text-[#1e3a5f] mt-0.5">
+            <p className="font-devanagari text-[11px] sm:text-xs font-semibold text-[#1e3a5f] mt-0.5 leading-tight">
               विद्यावर्धिनीचे अभियांत्रिकी आणि तंत्रज्ञान महाविद्यालय, वसई रोड
             </p>
-            <p className="text-[10px] sm:text-xs text-slate-700 font-medium mt-0.5">
-              {CONFERENCE_META.institution.affiliation}
+            <p className="text-[10px] sm:text-[11px] text-slate-700 font-medium mt-0.5 leading-tight">
+              {CONFERENCE_META.institution.affiliation}{' '}
+              <span className="font-extrabold text-[#0b2545]">
+                • {CONFERENCE_META.institution.accreditation}
+              </span>
             </p>
-            <p className="text-[11px] sm:text-xs font-extrabold text-[#0b2545] mt-0.5">
-              {CONFERENCE_META.institution.accreditation}
-            </p>
-            <p className="text-xs sm:text-sm md:text-base font-extrabold text-[#0b2545] uppercase tracking-tight leading-snug mt-2">
+            <p className="text-[11px] sm:text-xs md:text-sm font-extrabold text-[#0b2545] uppercase tracking-tight leading-snug mt-1">
               {CONFERENCE_META.fullTitle}{' '}
-              <span className="inline-block px-2 py-0.5 ml-1 rounded bg-[#0b2545] text-[#fbbf24] font-extrabold tracking-wide align-middle">
+              <span className="inline-block px-2 py-0.5 ml-1 rounded bg-[#0b2545] text-[#fbbf24] font-extrabold tracking-wide align-middle text-[11px]">
                 {CONFERENCE_META.shortName}
               </span>
             </p>
           </div>
 
-          {/* Right: Big Clickable Transparent VIDYASTRA 2027 Button with VCET Crest */}
+          {/* Right: Compact Clickable Transparent VIDYASTRA 2027 Button with VCET Crest */}
           <a
             href="/#about"
             title="Explore VIDYASTRA 2027 — TechFest of VCET"
-            className="vcet-transition hidden md:inline-flex items-center gap-3 shrink-0 px-4 py-2 rounded-xl bg-transparent hover:bg-[#0b2545]/10 border border-[#0b2545]/25 hover:border-[#0b2545]/60 hover:-translate-y-0.5 group"
+            className="vcet-transition hidden md:inline-flex items-center gap-2.5 shrink-0 px-3 py-1.5 rounded-xl bg-transparent hover:bg-[#0b2545]/10 border border-[#0b2545]/25 hover:border-[#0b2545]/60 hover:-translate-y-0.5 group"
           >
             <img
               src={CONFERENCE_META.institution.crestPath}
               alt="VCET Crest — VIDYASTRA 2027"
-              className="w-14 h-14 object-contain mix-blend-multiply brightness-[1.32] contrast-[1.35] saturate-0"
+              className="w-10 h-10 object-contain mix-blend-multiply brightness-[1.32] contrast-[1.35] saturate-0"
             />
-            <div className="text-left leading-tight border-l-2 border-[#e5a916] pl-3">
-              <div className="text-base sm:text-lg font-extrabold text-[#0b2545] tracking-tight group-hover:text-[#1e3a5f] vcet-transition">
+            <div className="text-left leading-tight border-l-2 border-[#e5a916] pl-2.5">
+              <div className="text-sm sm:text-base font-extrabold text-[#0b2545] tracking-tight group-hover:text-[#1e3a5f] vcet-transition">
                 VIDYASTRA
               </div>
-              <div className="text-xs font-bold text-[#1e3a5f] uppercase tracking-wider mt-0.5">
+              <div className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
                 TechFest 2027 &rarr;
               </div>
             </div>
@@ -158,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         className="bg-[#0b2545] border-b border-white/10 relative"
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-11 gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-10 gap-2">
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -280,7 +280,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
 
       {/* Secondary Dark Navy Announcement + Search Bar (matching reference layout) */}
       <div className="bg-[#081b33] text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0 w-full sm:w-auto">
             <span className="px-2 py-0.5 rounded-full bg-[#e5a916] text-[#0b2545] text-[10px] font-extrabold uppercase tracking-wider shrink-0">
               NEW
