@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           <div className="hidden md:flex flex-1 items-center justify-center gap-1 lg:gap-2 h-full">
             <Link
               to="/"
-              className="vcet-transition px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#f1f5f9] hover:text-[#e5a916] border-b-2 border-transparent hover:border-[#e5a916]"
+              className="vcet-transition px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#fbbf24] hover:text-white border-b-2 border-transparent hover:border-[#fbbf24]"
             >
               Home
             </Link>
@@ -178,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   <a
                     key={group.id}
                     href={group.href}
-                    className="vcet-transition px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#f1f5f9] hover:text-[#e5a916] border-b-2 border-transparent hover:border-[#e5a916] whitespace-nowrap"
+                    className="vcet-transition px-2.5 h-full inline-flex items-center text-xs lg:text-sm font-semibold text-[#fbbf24] hover:text-white border-b-2 border-transparent hover:border-[#fbbf24] whitespace-nowrap"
                   >
                     {group.label}
                   </a>
@@ -195,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                     aria-expanded={isOpen}
                     onFocus={() => setOpenMenu(group.id)}
                     onClick={() => setOpenMenu(isOpen ? null : group.id)}
-                    className="vcet-transition px-2.5 h-full inline-flex items-center gap-1 text-xs lg:text-sm font-semibold text-[#f1f5f9] hover:text-[#e5a916] border-b-2 border-transparent hover:border-[#e5a916] whitespace-nowrap"
+                    className="vcet-transition px-2.5 h-full inline-flex items-center gap-1 text-xs lg:text-sm font-semibold text-[#fbbf24] hover:text-white border-b-2 border-transparent hover:border-[#fbbf24] whitespace-nowrap"
                   >
                     {group.label}
                     <ChevronDown className="w-3.5 h-3.5" />
